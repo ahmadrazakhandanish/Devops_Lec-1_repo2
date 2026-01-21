@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Rush Racing</title>
+    <meta name="description" content="Experience high-speed racing with stunning neon visuals">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="start-content">
+            <h1 class="game-title">
+                <span class="neon-text">NEON</span>
+                <span class="rush-text">RUSH</span>
+            </h1>
+            <p class="tagline">High Speed. Maximum Thrill.</p>
+            <div class="car-select">
+                <h3>Choose Your Ride</h3>
+                <div class="car-options">
+                    <div class="car-option selected" data-car="sports" data-color="#00f5ff">
+                        <div class="car-preview sports"></div>
+                        <span>Phantom X</span>
+                    </div>
+                    <div class="car-option" data-car="muscle" data-color="#ff00ff">
+                        <div class="car-preview muscle"></div>
+                        <span>Venom GT</span>
+                    </div>
+                    <div class="car-option" data-car="super" data-color="#ffff00">
+                        <div class="car-preview super"></div>
+                        <span>Blaze RS</span>
+                    </div>
+                </div>
+            </div>
+            <button id="start-btn" class="neon-btn">
+                <span>START ENGINE</span>
+                <div class="btn-glow"></div>
+            </button>
+            <div class="controls-info">
+                <p>🎮 <strong>Controls:</strong> ← → Arrow Keys or A/D to steer</p>
+                <p>⚡ <strong>Boost:</strong> Spacebar for nitro boost</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div id="hud">
+            <div class="hud-left">
+                <div class="speed-display">
+                    <div class="speed-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="speed-bg" cx="50" cy="50" r="45"/>
+                            <circle class="speed-fill" cx="50" cy="50" r="45"/>
+                        </svg>
+                        <div class="speed-value">
+                            <span id="speed">0</span>
+                            <small>KM/H</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div class="score-display">
+                    <span class="label">SCORE</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="distance-display">
+                    <span class="label">DISTANCE</span>
+                    <span id="distance" class="value">0<small>m</small></span>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div class="nitro-container">
+                    <span class="nitro-label">NITRO</span>
+                    <div class="nitro-bar">
+                        <div id="nitro-fill" class="nitro-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="boost-overlay" class="boost-overlay"></div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen">
+        <div class="gameover-content">
+            <h2 class="gameover-title">WASTED</h2>
+            <div class="final-stats">
+                <div class="stat">
+                    <span class="stat-label">Final Score</span>
+                    <span id="final-score" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Distance</span>
+                    <span id="final-distance" class="stat-value">0m</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Top Speed</span>
+                    <span id="top-speed" class="stat-value">0 km/h</span>
+                </div>
+            </div>
+            <div class="gameover-buttons">
+                <button id="restart-btn" class="neon-btn restart">
+                    <span>RACE AGAIN</span>
+                </button>
+                <button id="menu-btn" class="neon-btn menu">
+                    <span>MAIN MENU</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
